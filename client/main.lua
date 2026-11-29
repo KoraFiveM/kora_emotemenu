@@ -304,11 +304,7 @@ local function applyExpression(ped, name)
         return
     end
     local dict = IsPedMale(ped) and EXPRESSION_DICTS.male or EXPRESSION_DICTS.female
-    if not HasAnimDictLoaded(dict) then
-        RequestAnimDict(dict)
-        local timeout = GetGameTimer() + 2000
-        while not HasAnimDictLoaded(dict) and GetGameTimer() < timeout do Wait(0) end
-    end
+    Kora.stream.loadAnimDict(dict, nil, { timeout = 2000 })
     SetFacialIdleAnimOverride(ped, anim, 0)
 end
 
