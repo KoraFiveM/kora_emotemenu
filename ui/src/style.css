@@ -4,10 +4,10 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --accent-color: #95ff00;
-  --accent-soft: rgb(149 255 0 / 14%);
-  --accent-border: rgb(149 255 0 / 45%);
-  --accent-foreground: #101010;
+  --accent-color: hsl(var(--primary, 78 100% 50%));
+  --accent-soft: hsl(var(--brand-soft, 78 100% 50% / .14));
+  --accent-border: hsl(var(--brand-border, 78 100% 50% / .45));
+  --accent-foreground: hsl(var(--primary-foreground, 0 0% 6%));
   --bg: hsl(var(--background, 0 0% 6%));
   --panel: hsl(var(--card, 0 0% 9%));
   --raised: hsl(var(--surface-raised, 0 0% 14%));
