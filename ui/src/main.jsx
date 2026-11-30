@@ -20,23 +20,6 @@ function nui(name, data = {}) {
   }).catch(() => {})
 }
 
-function setHighlight(color) {
-  if (typeof color !== 'string' || !/^#[0-9a-f]{6}$/i.test(color)) return
-  const root = document.documentElement.style
-  const red = Number.parseInt(color.slice(1, 3), 16)
-  const green = Number.parseInt(color.slice(3, 5), 16)
-  const blue = Number.parseInt(color.slice(5, 7), 16)
-  const channel = value => {
-    const normalized = value / 255
-    return normalized <= 0.03928 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4
-  }
-  const luminance = 0.2126 * channel(red) + 0.7152 * channel(green) + 0.0722 * channel(blue)
-  root.setProperty('--accent-color', color)
-  root.setProperty('--accent-soft', `rgb(${red} ${green} ${blue} / 14%)`)
-  root.setProperty('--accent-border', `rgb(${red} ${green} ${blue} / 45%)`)
-  root.setProperty('--accent-foreground', luminance > 0.42 ? '#101010' : '#ffffff')
-}
-
 function App() {
   const [visible, setVisible] = useState(false)
   const [editor, setEditor] = useState(INITIAL)
@@ -55,7 +38,6 @@ function App() {
     const receive = (event) => {
       const message = event.data || {}
       if (message.action === 'open') {
-        setHighlight(message.primary)
         setShowSaved(false)
         setEditor({ ...INITIAL, ...(message.editor || {}), props: message.editor?.props || [] })
         setCategories(message.categories || ['general', 'dance', 'props'])
@@ -78,11 +60,6 @@ function App() {
         setSavedSearch('')
       } else if (message.action === 'resetDeletedEditor') {
         setEditor({ ...INITIAL, ...(message.editor || {}), props: [] })
-      } else if (message.action === 'theme') {
-        setHighlight(message.primary)
-      } else if (message.action === 'kora_theme:override') {
-        const primary = typeof message.data === 'string' ? message.data : message.data?.primary
-        setHighlight(primary)
       } else if (message.action === 'hide' || message.action === 'close') {
         setVisible(false)
         if (message.action === 'close') setEditor(INITIAL)
