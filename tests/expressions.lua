@@ -23,7 +23,7 @@ local function host(configure)
         keybind = { add = function() end },
         controls = { acquire = function() end, release = function() end },
         anim = { clear = function() end, play = function() return {} end, playScenario = function() end },
-        stream = {},
+        stream = { loadAnimDict = function(dict) return dict end },
         nui = { registerApp = function() end },
     }
     env.LocalPlayer = { state = { set = function(_, key, value) h.states[key] = value end } }
