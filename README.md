@@ -88,3 +88,7 @@ The local player's replicated state bag publishes `kora_emotemenu:active`,
 integrations that need to observe the selected state.
 
 Full documentation: see [docs/](docs/index.md).
+
+## Licence
+
+GPL-3.0, see [LICENSE](LICENSE).
