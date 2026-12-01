@@ -37,4 +37,4 @@ Current version: see `version` in `fxmanifest.lua`.
 | `server/main.lua` | Shared emote invites and the `/emoteMaker` command. |
 | `server/emote_creator.lua` | Validation and persistence of created emotes. |
 | `ui/` | React/Vite source of the Emote Maker; `ui/dist` is the built page shipped to clients. |
-| `tests/` | Offline Lua tests and kora_qa Gherkin features. |
+| `tests/` | Offline Lua tests. |
