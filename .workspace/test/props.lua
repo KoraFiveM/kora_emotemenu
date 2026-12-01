@@ -1,4 +1,4 @@
--- Run from this resource: lua tests/props.lua
+-- Run from this resource: lua .workspace/test/props.lua
 -- Checks prop data and the attach path (bone names vs numeric bone ids and
 -- Config.propOverrides merging) against stubbed natives.
 local checks = 0

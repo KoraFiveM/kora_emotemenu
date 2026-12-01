@@ -87,7 +87,7 @@ The local player's replicated state bag publishes `kora_emotemenu:active`,
 `kora_emotemenu:last`, `kora_emotemenu:walk`, and `kora_emotemenu:expression` for
 integrations that need to observe the selected state.
 
-Full documentation: see [docs/](docs/index.md).
+Full documentation: see [.workspace/docs/](.workspace/docs/index.md).
 
 ## Licence
 

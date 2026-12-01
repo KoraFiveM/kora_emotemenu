@@ -1,4 +1,4 @@
--- Run from this resource: lua tests/progress_emote.lua
+-- Run from this resource: lua .workspace/test/progress_emote.lua
 -- Checks kora_emotemenu:client:playProgressEmote: it starts the emote with no cancel hint and
 -- no cancel monitor, refuses invalid and shared emotes, and leaves normal playback unchanged.
 local checks = 0

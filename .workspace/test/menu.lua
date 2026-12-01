@@ -1,4 +1,4 @@
--- Run from this resource: lua tests/menu.lua
+-- Run from this resource: lua .workspace/test/menu.lua
 -- Loads client/main.lua against stubbed natives and kora_lib to check that
 -- Config.menuStyle picks the menu and that every style gets the same items.
 local checks = 0

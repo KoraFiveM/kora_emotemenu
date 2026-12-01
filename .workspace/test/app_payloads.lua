@@ -1,4 +1,4 @@
--- Run from this resource: lua tests/app_payloads.lua
+-- Run from this resource: lua .workspace/test/app_payloads.lua
 -- Runs every payload client/main.lua sends to kora_lib (registerApp, updateApp,
 -- context/radial items) through a stub that mirrors kora_lib's validators in
 -- modules/nui/client.lua, and checks a registration failure falls back cleanly.

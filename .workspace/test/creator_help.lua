@@ -1,4 +1,4 @@
--- Run from this resource: lua tests/creator_help.lua
+-- Run from this resource: lua .workspace/test/creator_help.lua
 -- The Emote Maker freecam help is registered as a text entry, so it is not cut at 99 characters.
 local checks = 0
 local function ok(value, message)
