@@ -52,9 +52,6 @@ Kora Emote Menu is a from-scratch, kora_lib-native emote resource: a radial/cont
        'ui/dist/index.html',
        'ui/dist/assets/**/*'
    }
-
-   -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md
-   qa_feature 'tests/*.feature'
    ```
 
 3. **Confirm server.cfg order** — Make sure `kora_lib` and `kora_theme` are both `ensure`d before `kora_emotemenu` in `server.cfg` as well — the manifest `dependency` lines start them first automatically, but an explicit order in `server.cfg` keeps logs readable.

@@ -1,6 +1,6 @@
 # kora_emotemenu agent guide
 
-`kora_emotemenu` is a Kora emote menu built on `kora_lib`: radial/context/app menus, animations, scenarios, props, shared emotes, walk styles, expressions, and an in-game Emote Maker. Layout: `fxmanifest.lua`, `config.lua`, `shared/emotes.lua` (built-in catalogue) and `shared/created.json` (emotes saved by the maker), `client/main.lua` and `client/emote_creator.lua`, `server/main.lua` and `server/emote_creator.lua`, `ui/` (React/Vite Emote Maker, built into `ui/dist`), `.workspace/test/` (offline Lua tests, run from the resource root as `lua .workspace/test/<name>.lua`) and `.workspace/qa/` (kora_qa features).
+`kora_emotemenu` is a Kora emote menu built on `kora_lib`: radial/context/app menus, animations, scenarios, props, shared emotes, walk styles, expressions, and an in-game Emote Maker. Layout: `fxmanifest.lua`, `config.lua`, `shared/emotes.lua` (built-in catalogue) and `shared/created.json` (emotes saved by the maker), `client/main.lua` and `client/emote_creator.lua`, `server/main.lua` and `server/emote_creator.lua`, `ui/` (React/Vite Emote Maker, built into `ui/dist`), `.workspace/test/` (offline Lua tests, run from the resource root as `lua .workspace/test/<name>.lua`).
 
 ## Documentation
 
