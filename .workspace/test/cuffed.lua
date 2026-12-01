@@ -1,4 +1,4 @@
--- Run from this resource: lua tests/cuffed.lua
+-- Run from this resource: lua .workspace/test/cuffed.lua
 -- Checks that a cuffed player cannot start an emote (plain, shared or from the menu keybind
 -- path) and that a running emote is cancelled by the cancel monitor once they are cuffed.
 local checks = 0

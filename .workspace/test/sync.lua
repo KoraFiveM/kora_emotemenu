@@ -1,4 +1,4 @@
--- Run from this resource: lua tests/sync.lua [server/main.lua]
+-- Run from this resource: lua .workspace/test/sync.lua [server/main.lua]
 -- kora_lib and native boundaries are inert; these players are nearby and available.
 local serverPath = arg[1] or 'server/main.lua'
 local checks = 0

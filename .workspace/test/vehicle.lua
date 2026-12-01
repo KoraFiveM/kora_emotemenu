@@ -1,4 +1,4 @@
--- Run from this resource: lua tests/vehicle.lua
+-- Run from this resource: lua .workspace/test/vehicle.lua
 -- Checks that emotes in a vehicle never call ClearPedTasksImmediately (which ejects the player).
 local checks = 0
 local function equal(actual, expected, message)

@@ -1,4 +1,4 @@
--- Run from this resource: lua tests/emotes.lua
+-- Run from this resource: lua .workspace/test/emotes.lua
 -- Natives cannot run offline, so every built-in animation is checked against a
 -- list of dictionary/clip pairs known to exist in GTA V. A new built-in emote
 -- must be added here once its names have been confirmed.

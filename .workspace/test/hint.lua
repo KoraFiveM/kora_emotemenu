@@ -1,4 +1,4 @@
--- Run from this resource: lua tests/hint.lua
+-- Run from this resource: lua .workspace/test/hint.lua
 -- Checks the cancel hint, walking with hands up, and the active walk/expression marker in the menu.
 local checks = 0
 local function equal(actual, expected, message)

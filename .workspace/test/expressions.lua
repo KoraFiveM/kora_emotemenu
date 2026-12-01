@@ -1,4 +1,4 @@
--- Run from this resource: lua tests/expressions.lua
+-- Run from this resource: lua .workspace/test/expressions.lua
 -- Checks facial expression overrides, state bag sync to other players and the
 -- optional proximity notice against stubbed natives.
 local checks = 0
