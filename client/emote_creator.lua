@@ -4,19 +4,75 @@ local CREATOR_CATEGORIES = { 'general', 'dance', 'props' }
 
 local function uiStrings()
     local keys = {
-        'eyebrow', 'editing', 'title', 'new_emote', 'edit_saved', 'close', 'preview_playing', 'preview_ready',
-        'freecam', 'freecam_back', 'freecam_controls', 'stop_preview', 'play_preview', 'animation_eyebrow', 'animation_details', 'emote_name',
-        'emote_name_example', 'display_label', 'display_label_example', 'characters', 'animation_dictionary',
-        'animation_clip', 'category', 'animation_flag', 'attachments_eyebrow', 'props', 'add_prop', 'no_props',
-        'add_object', 'prop', 'model_name_hint', 'remove', 'object_model', 'object_model_hint', 'ped_bone_id',
-        'bone_example', 'adjustment_amount', 'adjustment_hint', 'offset', 'position_relative', 'rotation',
-        'angle_axes', 'preview_changes', 'apply_model', 'close_preview_hint', 'save_changes', 'save_emote',
-        'saved_emotes', 'edit_emote', 'search_saved', 'delete', 'loading_saved', 'no_saved', 'no_search_match',
-        'remove_saved', 'delete_confirm', 'delete_description', 'delete_emote', 'cancel', 'decrease', 'increase',
-        'category_general', 'category_dance', 'category_props',
+        'eyebrow',
+        'editing',
+        'title',
+        'new_emote',
+        'edit_saved',
+        'close',
+        'preview_playing',
+        'preview_ready',
+        'freecam',
+        'freecam_back',
+        'freecam_controls',
+        'stop_preview',
+        'play_preview',
+        'animation_eyebrow',
+        'animation_details',
+        'emote_name',
+        'emote_name_example',
+        'display_label',
+        'display_label_example',
+        'characters',
+        'animation_dictionary',
+        'animation_clip',
+        'category',
+        'animation_flag',
+        'attachments_eyebrow',
+        'props',
+        'add_prop',
+        'no_props',
+        'add_object',
+        'prop',
+        'model_name_hint',
+        'remove',
+        'object_model',
+        'object_model_hint',
+        'ped_bone_id',
+        'bone_example',
+        'adjustment_amount',
+        'adjustment_hint',
+        'offset',
+        'position_relative',
+        'rotation',
+        'angle_axes',
+        'preview_changes',
+        'apply_model',
+        'close_preview_hint',
+        'save_changes',
+        'save_emote',
+        'saved_emotes',
+        'edit_emote',
+        'search_saved',
+        'delete',
+        'loading_saved',
+        'no_saved',
+        'no_search_match',
+        'remove_saved',
+        'delete_confirm',
+        'delete_description',
+        'delete_emote',
+        'cancel',
+        'decrease',
+        'increase',
+        'category_general',
+        'category_dance',
+        'category_props',
     }
     local result = {}
-    for _, key in ipairs(keys) do result[key] = Kora.lang('maker.' .. key) end
+    for _, key in ipairs(keys) do
+        result[key] = Kora.lang('maker.' .. key)
+    end
     return result
 end
 
@@ -29,7 +85,16 @@ local function categoryLabels()
 end
 
 local function newEditor()
-    return { name = '', label = '', category = 'general', dict = '', clip = '', flag = 49, step = DEFAULT_STEP, props = {} }
+    return {
+        name = '',
+        label = '',
+        category = 'general',
+        dict = '',
+        clip = '',
+        flag = 49,
+        step = DEFAULT_STEP,
+        props = {},
+    }
 end
 
 local editor = newEditor()
@@ -44,12 +109,16 @@ local FRONTEND_PAUSE, FRONTEND_PAUSE_ALT = 199, 200
 
 local function exitControls()
     local list = makerCfg.exitControls
-    if type(list) ~= 'table' or #list == 0 then list = { 191 } end
+    if type(list) ~= 'table' or #list == 0 then
+        list = { 191 }
+    end
     return list
 end
 
 local function setUiBlocked(blocked)
-    if makerCfg.blockUi == false then return end
+    if makerCfg.blockUi == false then
+        return
+    end
     LocalPlayer.state:set(UI_BLOCK_KEY, blocked and true or nil, false)
 end
 
@@ -66,7 +135,9 @@ local function int(value, fallback)
 end
 
 local function destroyCam()
-    if not freecam.cam then return end
+    if not freecam.cam then
+        return
+    end
     RenderScriptCams(false, true, 300, true, true)
     DestroyCam(freecam.cam, false)
     freecam.cam = nil
@@ -80,11 +151,18 @@ local function openMenu()
         return exports.kora_theme:getPrimaryColor()
     end)
     local primary = ok and playerPrimary or nil
-    if type(primary) ~= 'string' or primary == '' then primary = colorOk and defaultPrimary or '#95FF00' end
+    if type(primary) ~= 'string' or primary == '' then
+        primary = colorOk and defaultPrimary or '#95FF00'
+    end
 
     local maxLabel = tonumber(makerCfg.maxLabelLength)
     SendNUIMessage({
-        action = 'open', editor = editor, categories = CREATOR_CATEGORIES, categoryLabels = categoryLabels(), strings = uiStrings(), primary = primary,
+        action = 'open',
+        editor = editor,
+        categories = CREATOR_CATEGORIES,
+        categoryLabels = categoryLabels(),
+        strings = uiStrings(),
+        primary = primary,
         maxLabelLength = maxLabel and maxLabel > 0 and math.floor(maxLabel) or nil,
     })
     SetNuiFocus(true, true)
@@ -94,14 +172,20 @@ AddEventHandler('kora_theme:playerThemeChanged', function()
     local ok, primary = pcall(function()
         return exports.kora_theme:getPlayerTheme() or exports.kora_theme:getPrimaryColor()
     end)
-    if ok and type(primary) == 'string' then SendNUIMessage({ action = 'theme', primary = primary }) end
+    if ok and type(primary) == 'string' then
+        SendNUIMessage({ action = 'theme', primary = primary })
+    end
 end)
 
 local function stopFreecam(reopen, release)
     freecam.active = false
     setUiBlocked(false)
-    if release then destroyCam() end
-    if reopen then openMenu() end
+    if release then
+        destroyCam()
+    end
+    if reopen then
+        openMenu()
+    end
 end
 
 -- A 'STRING' substring is capped at 99 characters, which cut the help off after "W A S D Move".
@@ -110,9 +194,9 @@ local HELP_ENTRY = 'KORA_EMOTE_MAKER_FREECAM'
 
 local function registerFreecamHelp()
     local hint = makerCfg.hint or {}
-    AddTextEntry(HELP_ENTRY,
-        (hint.exit or Kora.lang('maker.freecam_back')) .. '~n~' ..
-        Kora.lang('maker.freecam_controls')
+    AddTextEntry(
+        HELP_ENTRY,
+        (hint.exit or Kora.lang('maker.freecam_back')) .. '~n~' .. Kora.lang('maker.freecam_controls')
     )
 end
 
@@ -142,16 +226,32 @@ local function freecamLoop()
         local right = vec3(math.cos(yaw), math.sin(yaw), 0.0)
 
         local speed = 3.0
-        if IsDisabledControlPressed(0, 21) then speed = speed * 4.0 end  -- Shift
-        if IsDisabledControlPressed(0, 36) then speed = speed * 0.25 end -- Ctrl
+        if IsDisabledControlPressed(0, 21) then
+            speed = speed * 4.0
+        end -- Shift
+        if IsDisabledControlPressed(0, 36) then
+            speed = speed * 0.25
+        end -- Ctrl
 
         local move = vec3(0.0, 0.0, 0.0)
-        if IsDisabledControlPressed(0, 32) then move = move + forward end -- W
-        if IsDisabledControlPressed(0, 33) then move = move - forward end -- S
-        if IsDisabledControlPressed(0, 35) then move = move + right end   -- D
-        if IsDisabledControlPressed(0, 34) then move = move - right end   -- A
-        if IsDisabledControlPressed(0, 44) then move = move + up end      -- Q
-        if IsDisabledControlPressed(0, 38) then move = move - up end      -- E
+        if IsDisabledControlPressed(0, 32) then
+            move = move + forward
+        end -- W
+        if IsDisabledControlPressed(0, 33) then
+            move = move - forward
+        end -- S
+        if IsDisabledControlPressed(0, 35) then
+            move = move + right
+        end -- D
+        if IsDisabledControlPressed(0, 34) then
+            move = move - right
+        end -- A
+        if IsDisabledControlPressed(0, 44) then
+            move = move + up
+        end -- Q
+        if IsDisabledControlPressed(0, 38) then
+            move = move - up
+        end -- E
 
         freecam.pos = freecam.pos + move * (speed * GetFrameTime())
         SetCamCoord(freecam.cam, freecam.pos.x, freecam.pos.y, freecam.pos.z)
@@ -171,7 +271,9 @@ end
 
 local function startFreecam()
     local ped = PlayerPedId()
-    if freecam.active or not DoesEntityExist(ped) then return end
+    if freecam.active or not DoesEntityExist(ped) then
+        return
+    end
 
     if not freecam.cam then
         local heading = GetEntityHeading(ped)
@@ -207,26 +309,34 @@ local function makeProp()
 end
 
 local function deleteEntity(entity)
-    if not DoesEntityExist(entity) then return end
+    if not DoesEntityExist(entity) then
+        return
+    end
     DetachEntity(entity, true, true)
     DeleteEntity(entity)
 end
 
 local function detachProp(index)
     local entity = preview.props[index]
-    if entity then deleteEntity(entity) end
+    if entity then
+        deleteEntity(entity)
+    end
     preview.props[index] = nil
     preview.models[index] = nil
 end
 
 local function clearProps()
-    for index in pairs(preview.props) do detachProp(index) end
+    for index in pairs(preview.props) do
+        detachProp(index)
+    end
 end
 
 local function stopPreview()
     clearProps()
     local ped = PlayerPedId()
-    if preview.playing and DoesEntityExist(ped) then Kora.anim.clear(ped, true) end
+    if preview.playing and DoesEntityExist(ped) then
+        Kora.anim.clear(ped, true)
+    end
     preview.playing = false
 end
 
@@ -238,12 +348,30 @@ local function attachProp(index)
     end
 
     local ped = PlayerPedId()
-    if not DoesEntityExist(ped) then return false end
+    if not DoesEntityExist(ped) then
+        return false
+    end
 
     local current = preview.props[index]
     if current and DoesEntityExist(current) and preview.models[index] == config.modelName then
         local o, r = config.offset, config.rotation
-        AttachEntityToEntity(current, ped, GetPedBoneIndex(ped, config.bone), o.x, o.y, o.z, r.x, r.y, r.z, true, true, false, true, 1, true)
+        AttachEntityToEntity(
+            current,
+            ped,
+            GetPedBoneIndex(ped, config.bone),
+            o.x,
+            o.y,
+            o.z,
+            r.x,
+            r.y,
+            r.z,
+            true,
+            true,
+            false,
+            true,
+            1,
+            true
+        )
         return true
     end
 
@@ -268,7 +396,23 @@ local function attachProp(index)
     end
 
     local o, r = config.offset, config.rotation
-    AttachEntityToEntity(entity, ped, GetPedBoneIndex(ped, config.bone), o.x, o.y, o.z, r.x, r.y, r.z, true, true, false, true, 1, true)
+    AttachEntityToEntity(
+        entity,
+        ped,
+        GetPedBoneIndex(ped, config.bone),
+        o.x,
+        o.y,
+        o.z,
+        r.x,
+        r.y,
+        r.z,
+        true,
+        true,
+        false,
+        true,
+        1,
+        true
+    )
 
     preview.props[index] = entity
     preview.models[index] = config.modelName
@@ -304,14 +448,17 @@ end
 
 local function reattachAll()
     clearProps()
-    for index = 1, #editor.props do attachProp(index) end
+    for index = 1, #editor.props do
+        attachProp(index)
+    end
 end
 
 local function buildPayload()
     local props = {}
     for _, prop in ipairs(editor.props) do
         if prop.modelName ~= '' then
-            props[#props + 1] = { model = prop.modelName, bone = prop.bone, offset = prop.offset, rotation = prop.rotation }
+            props[#props + 1] =
+                { model = prop.modelName, bone = prop.bone, offset = prop.offset, rotation = prop.rotation }
         end
     end
 
@@ -335,24 +482,43 @@ local REQUIRED_FIELDS = {
 }
 
 local function pushState(action)
-    SendNUIMessage({ action = action or 'state', editor = editor, categories = CREATOR_CATEGORIES, categoryLabels = categoryLabels(), strings = uiStrings(), playing = preview.playing })
+    SendNUIMessage({
+        action = action or 'state',
+        editor = editor,
+        categories = CREATOR_CATEGORIES,
+        categoryLabels = categoryLabels(),
+        strings = uiStrings(),
+        playing = preview.playing,
+    })
 end
 
 local function readUiState(data)
-    if type(data) ~= 'table' then return end
+    if type(data) ~= 'table' then
+        return
+    end
     local previousModels = {}
-    for i, prop in ipairs(editor.props) do previousModels[i] = prop.modelName end
+    for i, prop in ipairs(editor.props) do
+        previousModels[i] = prop.modelName
+    end
 
     for _, key in ipairs({ 'name', 'label', 'category', 'dict', 'clip' }) do
-        if data[key] ~= nil then editor[key] = tostring(data[key]) end
+        if data[key] ~= nil then
+            editor[key] = tostring(data[key])
+        end
     end
     editor.name = editor.name:lower()
     local maxLabel = tonumber(makerCfg.maxLabelLength)
-    if maxLabel and maxLabel > 0 then editor.label = editor.label:sub(1, math.floor(maxLabel)) end
-    if type(data.editingName) == 'string' then editor.editingName = data.editingName end
+    if maxLabel and maxLabel > 0 then
+        editor.label = editor.label:sub(1, math.floor(maxLabel))
+    end
+    if type(data.editingName) == 'string' then
+        editor.editingName = data.editingName
+    end
     editor.flag = int(data.flag, editor.flag)
     local step = tonumber(data.step)
-    if step == 0.01 or step == 0.1 or step == 1.0 or step == 10.0 then editor.step = step end
+    if step == 0.01 or step == 0.1 or step == 1.0 or step == 10.0 then
+        editor.step = step
+    end
 
     if type(data.props) == 'table' then
         editor.props = {}
@@ -376,7 +542,9 @@ local function readUiState(data)
     end
 
     for i, prop in ipairs(editor.props) do
-        if previousModels[i] == prop.modelName then attachProp(i) end
+        if previousModels[i] == prop.modelName then
+            attachProp(i)
+        end
     end
 end
 
@@ -405,7 +573,9 @@ RegisterNUICallback('creator:action', function(data, cb)
         end
     elseif action == 'apply' then
         local index = tonumber(data.index)
-        if index then attachProp(index) end
+        if index then
+            attachProp(index)
+        end
     elseif action == 'freecam' then
         startFreecam()
     elseif action == 'load-list' then
@@ -456,18 +626,24 @@ RegisterNUICallback('creator:action', function(data, cb)
 end)
 
 RegisterNetEvent('kora_emotemenu:client:creatorEmotes', function(created)
-    if source ~= 65535 or type(created) ~= 'table' then return end
+    if source ~= 65535 or type(created) ~= 'table' then
+        return
+    end
     availableEmotes = created
     local list = {}
     for name, emote in pairs(created) do
         list[#list + 1] = { name = name, label = emote.label or name, category = emote.category or 'general' }
     end
-    table.sort(list, function(a, b) return a.label:lower() < b.label:lower() end)
+    table.sort(list, function(a, b)
+        return a.label:lower() < b.label:lower()
+    end)
     SendNUIMessage({ action = 'savedEmotes', emotes = list })
 end)
 
 RegisterNetEvent('kora_emotemenu:client:emoteDeleted', function(name)
-    if source ~= 65535 or type(name) ~= 'string' then return end
+    if source ~= 65535 or type(name) ~= 'string' then
+        return
+    end
     availableEmotes[name] = nil
     if editor.editingName == name then
         stopPreview()
@@ -486,7 +662,9 @@ RegisterNUICallback('creator:close', function(_, cb)
 end)
 
 RegisterNetEvent('kora_emotemenu:client:openEmoteCreator', function()
-    if source ~= 65535 then return end
+    if source ~= 65535 then
+        return
+    end
     -- Running the command again while flying the camera is another way back to the menu.
     if freecam.active then
         stopFreecam(true, false)
@@ -496,7 +674,9 @@ RegisterNetEvent('kora_emotemenu:client:openEmoteCreator', function()
 end)
 
 RegisterNetEvent('kora_emotemenu:client:emoteSaved', function()
-    if source ~= 65535 then return end
+    if source ~= 65535 then
+        return
+    end
     stopPreview()
     editor = newEditor()
     SendNUIMessage({ action = 'close' })
@@ -504,7 +684,9 @@ RegisterNetEvent('kora_emotemenu:client:emoteSaved', function()
 end)
 
 AddEventHandler('onResourceStop', function(resource)
-    if resource ~= GetCurrentResourceName() then return end
+    if resource ~= GetCurrentResourceName() then
+        return
+    end
     freecam.active = false
     setUiBlocked(false)
     destroyCam()
